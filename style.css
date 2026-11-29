@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --azul: #2135A6;
+    --laranja: #E43A12;
+    --laranja-destaque: #F3541C;
+    --laranja-claro: #F67841;
+    --texto-principal: #292524;
+    --texto-secundario: #57534E;
+    --texto-terciario: #8F8881;
+    --borda: #D6D3D1;
+    --erro: #DC2626;
+    --branco: #FFFFFF;
+}
+
+/* Configuração geral*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--branco);
+    color: var(--texto-principal);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.container {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* LADO ESQUERDO*/
+
+.form-container {
+    width: 51.3%;
+    padding: 64px;
+    background-color: var(--branco);
+}
+
+/* Título principal */
+.form-container h2 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: var(--texto-secundario);
+    margin-bottom: 48px;
+    line-height: 1.5;
+}
+
+/* Informações do participante */
+.form-container h3 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+/* Agrupamento dos campos */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 24px;
+}
+
+/* Nome de cada campo */
+.input-group label {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--texto-secundario);
+}
+
+/* Campos de preenchimento */
+.input-group input,
+.input-group select {
+    width: 100%;
+    height: 48px;
+    padding: 12px 16px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: var(--branco);
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--texto-principal);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input::placeholder {
+    color: var(--texto-terciario);
+}
+
+/* Campo selecionado pelo usuário */
+.input-group input:focus,
+.input-group select:focus {
+    border-color: var(--laranja-destaque);
+    box-shadow: 0 0 0 3px #FEE7D6;
+}
+
+/* Campo de seleção do sexo */
+.input-group select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 40px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M2 5h12l-6 7z' fill='%238F8881'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+}
+
+/*MENSAGENS DE ERRO */
+
+.error-msg {
+    color: var(--erro);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Esconde mensagens vazias */
+.error-msg:empty {
+    display: none;
+}
+
+/* Classe que será utilizada pelo JavaScript */
+.input-group input.invalid,
+.input-group select.invalid {
+    border: 2px solid var(--erro);
+}
+
+/* Para mantém a borda vermelha durante a correção */
+.input-group input.invalid:focus {
+    border-color: var(--erro);
+    box-shadow: none;
+}
+
+/* TERMOS E CONDIÇÕES */
+
+.terms-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 48px;
+    margin-bottom: 64px;
+}
+
+/* Caixa de seleção */
+.terms-group input[type="checkbox"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    background-color: var(--branco);
+    cursor: pointer;
+}
+
+/* Caixa marcada */
+.terms-group input[type="checkbox"]:checked {
+    background-color: var(--laranja);
+    border-color: var(--laranja);
+}
+
+/* Símbolo de confirmação */
+.terms-group input[type="checkbox"]:checked::after {
+    content: "✓";
+    display: block;
+    color: var(--branco);
+    font-size: 14px;
+    text-align: center;
+    line-height: 18px;
+}
+
+/* Texto dos termos */
+.terms-group label {
+    font-size: 16px;
+    color: var(--texto-secundario);
+    line-height: 1.5;
+}
+
+/* Links dos termos */
+.terms-group a {
+    color: var(--laranja);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.terms-group a:hover {
+    text-decoration: underline;
+}
+
+/*BOTÕES DO FORMULÁRIO */
+
+.buttons-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+/* Configuração geral dos botões */
+.buttons-group button {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 12px 24px;
+    min-height: 48px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Botão cancelar */
+.btn-cancelar {
+    background-color: var(--branco);
+    color: var(--laranja);
+    border: 1px solid var(--laranja);
+}
+
+.btn-cancelar:hover {
+    background-color: #FEE7D6;
+}
+
+/* Botão de inscrição */
+.btn-enviar {
+    background-color: var(--laranja);
+    color: var(--branco);
+    border: 1px solid var(--laranja);
+}
+
+.btn-enviar:hover {
+    background-color: var(--laranja-destaque);
+}
+
+/* LADO DIREITO - ILUSTRAÇÃO */
+
+.branding-container {
+    width: 48.7%;
+    height: 100vh;
+    min-height: 600px;
+    background-color: var(--azul);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+
+    padding: 48px;
+    position: sticky;
+    top: 0;
+}
+
+/* Área da ilustração */
+.illustration {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Imagem do estudante */
+.illustration img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Área dos logotipos */
+.logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Logotipos Trilhas e INOVA */
+.logos img {
+    display: block;
+    width: 216px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ACESSIBILIDADE */
+
+button:focus-visible,
+a:focus-visible,
+.terms-group input:focus-visible {
+    outline: 2px solid var(--laranja-destaque);
+    outline-offset: 3px;
+}
+
+/* RESPONSIVIDADE*/
+
+@media (max-width: 1024px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .form-container {
+        width: 100%;
+        padding: 32px 24px;
+    }
+
+    .branding-container {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        position: static;
+        padding: 40px 24px;
+        gap: 32px;
+    }
+
+    .illustration {
+        max-width: 320px;
+    }
+
+    .subtitle {
+        margin-bottom: 32px;
+    }
+
+    .terms-group {
+        margin-top: 32px;
+        margin-bottom: 32px;
+    }
+
+    .buttons-group {
+        flex-wrap: wrap;
+    }
+}
